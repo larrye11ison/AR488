@@ -653,7 +653,8 @@ enum receiveState GPIBbus::receiveData(Stream &dataStream, bool detectEoi, bool 
     DB_PRINT(F("EOI detected!"), "");
 #endif
     // If eot_enabled then add EOT character
-    if (cfg.eot_en) dataStream.print(cfg.eot_ch);
+    // write, not print: print(uint8_t) sends the decimal digits ("4"), not the character.
+    if (cfg.eot_en) dataStream.write(cfg.eot_ch);
   }
 
   // Verbose timeout error
