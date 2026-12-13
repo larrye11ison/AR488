@@ -11,7 +11,7 @@
 ||                                                             ||
 \*=============================================================*/
 
-#define FW_VERSION "AR488 GPIB controller, ver. 0.55.22, 05/07/2026"
+#define FW_VERSION "AR488 GPIB controller, ver. 0.55.22 (EOT fix), 05/07/2026"
 
 
 

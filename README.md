@@ -1,5 +1,11 @@
 # AR488 Arduino GPIB Interface
 
+> **This is a fork** of [Twilight-Logic/AR488](https://github.com/Twilight-Logic/AR488), which is archived. It adds one fix, in both `src` and `src-refactored`:
+>
+> - **EOT character sent as a byte.** With `++eot_enable 1`, the firmware sent the EOT character with `print` instead of `write`, so it arrived as decimal digits (`"10"` for LF) rather than the character itself. Versions built from this fork report `(EOT fix)` in `++ver`.
+>
+> It's the firmware used by [NetGpib](https://github.com/larrye11ison/NetGpib).
+
 
 The AR488 GPIB controller is an Arduino-based controller for interfacing with IEEE488 GPIB devices via USB. This work was inspired by and has been based on the work originally released by Emanuele Girlando and has been released with his permission.
 
