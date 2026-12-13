@@ -4,7 +4,9 @@
 >
 > - **EOT character sent as a byte.** With `++eot_enable 1`, the firmware sent the EOT character with `print` instead of `write`, so it arrived as decimal digits (`"10"` for LF) rather than the character itself. Versions built from this fork report `(EOT fix)` in `++ver`.
 >
-> It's the firmware used by [NetGpib](https://github.com/larrye11ison/NetGpib).
+> It's mainly meant for use with [NetGpib](https://github.com/larrye11ison/NetGpib), a web app for GPIB instruments that runs AR488s alongside other adapters.
+>
+> **Building for 500000 baud is highly recommended.** In `AR488_Config.h`, change `#define AR_SERIAL_SPEED 115200` to `500000`. An ATmega328P at 16 MHz makes 500000 baud exactly, where 115200 is 2.1% off, and readings come faster. NetGpib tries the configured speed and then the other one, so it finds the adapter either way.
 
 
 The AR488 GPIB controller is an Arduino-based controller for interfacing with IEEE488 GPIB devices via USB. This work was inspired by and has been based on the work originally released by Emanuele Girlando and has been released with his permission.
